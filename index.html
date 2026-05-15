@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mg Zan - Full Web Development Course</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&family=Poppins:wght@300;400;600&family=Courier+Prime&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Basic အပြည့်အစုံ */
+        :root {
+            --primary: #2563eb;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Pyidaungsu', sans-serif; }
+        body { background-color: var(--light); color: #333; line-height: 1.6; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation Fix */
+        nav {
+            background: var(--white); height: 75px; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 5%; position: sticky; top: 0; z-index: 2000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); width: 100%;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; color: var(--primary); font-size: 1.2rem; text-decoration: none; }
+        .logo img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; }
+        #live-clock { font-weight: 600; color: var(--primary); background: #eff6ff; padding: 8px 18px; border-radius: 25px; border: 1px solid rgba(37, 99, 235, 0.1); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; height: 450px; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            color: white; text-align: center; padding: 20px;
+        }
+
+        .stats-container {
+            display: flex; gap: 20px; background: rgba(255, 255, 255, 0.1);
+            padding: 12px 30px; border-radius: 50px; backdrop-filter: blur(8px);
+            margin: 20px 0; border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .star-box { background: rgba(0, 0, 0, 0.2); padding: 15px 25px; border-radius: 20px; text-align: center; }
+        .stars i { font-size: 28px; cursor: pointer; color: #4b5563; transition: 0.3s; margin: 0 5px; }
+        .stars i.active { color: var(--accent); }
+
+        /* Content Wrapper */
+        .main-wrapper { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        .card {
+            background: var(--white); padding: 35px; border-radius: 25px; 
+            margin-bottom: 30px; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.02);
+        }
+        .card h2 { color: var(--primary); border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+
+        /* Code Block Design */
+        .code-box {
+            background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 15px;
+            font-family: 'Courier Prime', monospace; font-size: 13.5px; overflow-x: auto; margin: 15px 0;
+            border-left: 5px solid var(--primary); line-height: 1.6;
+        }
+        .tag { color: #569cd6; } .attr { color: #9cdcfe; } .val { color: #ce9178; } .cmt { color: #6a9955; }
+
+        /* Input Detailed Rows */
+        .input-row { 
+            background: #f8fafc; padding: 20px; border: 1px solid #e2e8f0; 
+            border-radius: 15px; margin-bottom: 20px;
+        }
+        .input-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .input-header b { font-size: 1.1rem; color: #e11d48; font-family: 'Courier Prime', monospace; }
+        .input-label { color: #64748b; font-size: 0.9rem; margin-top: 5px; display: block; }
+        
+        .note { background: #fffbeb; border-left: 5px solid #f59e0b; padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.9rem; }
+
+        footer { background: var(--dark); color: white; padding: 60px 20px; text-align: center; margin-top: 50px; }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 600px) { .hero h1 { font-size: 1.8rem; } .input-header { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <img src="https://i.ibb.co/3yrY2SdT/1000013183.jpg" alt="Logo">
+            <span>Mg Zan Academy</span>
+        </a>
+        
+    </nav>
+
+    <header class="hero">
+        <h1>Ultimate Web Development Master</h1>
+        <p>HTML, CSS, JS, TG Bot, Input Types & Hosting အစုံအလင်ကို Code များနှင့်တကွ လေ့လာပါ။</p>
+        <div class="stats-container">
+            <span><i class="fa-solid fa-eye"></i> Views: <span id="view-count">0</span></span>
+            <span style="margin-left: 15px;"><i class="fa-solid fa-star"></i> Avg Rating: <span id="avg-rating">0.0</span></span>
+        </div>
+        <div class="star-box">
+            <p id="rate-text" style="color: white; margin-bottom: 10px;">သင်ခန်းစာကို သဘောကျရင် Star ပေးခဲ့ပါ</p>
+            <div class="stars" id="star-input">
+                <i class="fa-solid fa-star" data-v="1"></i>
+                <i class="fa-solid fa-star" data-v="2"></i>
+                <i class="fa-solid fa-star" data-v="3"></i>
+                <i class="fa-solid fa-star" data-v="4"></i>
+                <i class="fa-solid fa-star" data-v="5"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <section class="card">
+            <h2><i class="fa-solid fa-code"></i> ၁။ HTML အရိုးစု (Skeleton)</h2>
+            <div class="code-box">
+                <span class="tag">&lt;!DOCTYPE html&gt;</span><br>
+                <span class="tag">&lt;html&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Mg Zan Web<span class="tag">&lt;/title&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;body&gt;</span> ... <span class="tag">&lt;/body&gt;</span><br>
+                <span class="tag">&lt;/html&gt;</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-solid fa-keyboard"></i> ၂။ HTML Input Types (တစ်ခုချင်းစီ၏ Code)</h2>
+            <p>Input တစ်ခုချင်းစီ၏ ကုဒ်နှင့် ၎င်းတို့၏ ပုံစံများကို အောက်တွင် လေ့လာနိုင်ပါသည်။</p>
+            <br>
+
+            <div class="input-row">
+                <div class="input-header">
+                    <div>
+                        <b>type="text"</b>
+                        <span class="input-label">စာသားများ ရိုက်ထည့်ရန်အတွက် အသုံးပြုသည်။</span>
+                    </div>
+                    <input type="text" placeholder="စာရိုက်ပါ...">
+                </div>
+                <div class="code-box" style="margin-top:10px; padding:10px;"><span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"text"</span> <span class="attr">placeholder=</span><span class="val">"စာရိုက်ပါ..."</span><span class="tag">&gt;</span></div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-header">
+                    <div>
+                        <b>type="password"</b>
+                        <span class="input-label">လျှို့ဝှက်နံပါတ်များကို ဖုံးကွယ်ပြီး ရိုက်ရန်။</span>
+                    </div>
+                    <input type="password" value="12345">
+                </div>
+                <div class="code-box" style="margin-top:10px; padding:10px;"><span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"password"</span><span class="tag">&gt;</span></div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-header">
+                    <div>
+                        <b>type="date"</b>
+                        <span class="input-label">နေ့စွဲ ရွေးချယ်ခိုင်းရန်။</span>
+                    </div>
+                    <input type="date">
+                </div>
+                <div class="code-box" style="margin-top:10px; padding:10px;"><span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"date"</span><span class="tag">&gt;</span></div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-header">
+                    <div>
+                        <b>type="color"</b>
+                        <span class="input-label">အရောင်များ ရွေးချယ်ခိုင်းရန်။</span>
+                    </div>
+                    <input type="color">
+                </div>
+                <div class="code-box" style="margin-top:10px; padding:10px;"><span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"color"</span><span class="tag">&gt;</span></div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-header">
+                    <div>
+                        <b>type="file"</b>
+                        <span class="input-label">ဖိုင်များ တင်ခိုင်းရန်။</span>
+                    </div>
+                    <input type="file" style="width:150px;">
+                </div>
+                <div class="code-box" style="margin-top:10px; padding:10px;"><span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"file"</span><span class="tag">&gt;</span></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-brands fa-css3-alt"></i> ၃။ CSS Basic အပြည့်အစုံ</h2>
+            <div class="code-box">
+                <span class="cmt">/* Background ပြောင်းနည်း */</span><br>
+                body { <span class="attr">background-color:</span> #f0f0f0; }<br><br>
+                <span class="cmt">/* Design ပြင်ဆင်နည်း */</span><br>
+                .box { <span class="attr">padding:</span> 20px; <span class="attr">border-radius:</span> 10px; }
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-brands fa-js"></i> ၄။ Javascript Basic အပြည့်အစုံ</h2>
+            <div class="code-box">
+                <span class="cmt">// Alert ထုတ်နည်း</span><br>
+                <span class="tag">function</span> show() { <span class="tag">alert</span>(<span class="val">"မင်္ဂလာပါ"</span>); }<br><br>
+                <span class="cmt">// Time ပြနည်း</span><br>
+                document.getElementById(<span class="val">'id'</span>).innerText = <span class="tag">new</span> Date().toLocaleTimeString();
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-brands fa-telegram"></i> ၅။ Telegram Bot ချိတ်ဆက်နည်း</h2>
+            <div class="code-box">
+                <span class="tag">const</span> token = <span class="val">"BOT_TOKEN"</span>;<br>
+                <span class="tag">const</span> id = <span class="val">"CHAT_ID"</span>;<br>
+                fetch(<span class="val">`https://api.telegram.org/bot${token}/sendMessage?chat_id=${id}&text=Hello`</span>);
+            </div>
+        </section>
+
+        <section class="card">
+            <h2><i class="fa-solid fa-server"></i> ၆။ Hosting တင်နည်း (Github + Netlify)</h2>
+            <div class="note">
+                Telegram @mgzan201 မှာ Github+Netlity လို့ စာပို့ပေးပါ အားသာနဲ့ step by step သေချာ ရှင်းပြပေးပါမယ်
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Mg Zan Html Basic Code Shared</strong></p>
+        <p><i class="fa-brands fa-telegram"></i> Telegram: <a href="https://t.me/mgzan201">@mgzan201</a></p>
+        <p><i class="fa-solid fa-phone"></i> Phone: 09262967514</p>
+        <p><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:zarni1mobile122005@gmail.com">zarni1mobile122005@gmail.com</a></p>
+        <p style="opacity: 0.5; font-size: 0.8rem; margin-top: 15px;">&copy; 2026 Developed by Mg Zan. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ၁။ Live Clock Update
+        setInterval(() => {
+            document.getElementById('live-clock').innerHTML = `<i class="fa-regular fa-clock"></i> ` + new Date().toLocaleTimeString();
+        }, 1000);
+
+        // ၂။ Firebase Statistics Logic
+        const DB_URL = "https://mgzandiamondsshop-default-rtdb.firebaseio.com/web_academy_ultimate_final_v4";
+
+        async function initStats() {
+            try {
+                const res = await fetch(`${DB_URL}.json`);
+                let data = await res.json() || { views: 0, stars: 0, raters: 0 };
+
+                if (!localStorage.getItem('zan_v_ultimate_v4')) {
+                    data.views++;
+                    await fetch(`${DB_URL}.json`, { method: 'PATCH', body: JSON.stringify({ views: data.views }) });
+                    localStorage.setItem('zan_v_ultimate_v4', 'true');
+                }
+                document.getElementById('view-count').innerText = data.views.toLocaleString();
+                document.getElementById('avg-rating').innerText = data.raters > 0 ? (data.stars / data.raters).toFixed(1) : 0.0;
+
+                const stars = document.querySelectorAll('#star-input i');
+                stars.forEach(s => {
+                    s.addEventListener('click', async () => {
+                        if(localStorage.getItem('zan_rated_v4')) return alert("Star ပေးပြီးပါပြီ");
+                        const val = parseInt(s.getAttribute('data-v'));
+                        await fetch(`${DB_URL}.json`, { method: 'PATCH', body: JSON.stringify({ stars: (data.stars || 0) + val, raters: (data.raters || 0) + 1 }) });
+                        localStorage.setItem('zan_rated_v4', 'true');
+                        alert("ကျေးဇူးတင်ပါတယ်!");
+                        location.reload();
+                    });
+                });
+            } catch (e) { console.log(e); }
+        }
+        initStats();
+    </script>
+</body>
+</html>
